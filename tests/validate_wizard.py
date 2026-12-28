@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-bilingual-scope-wizard forms, 76 city overlays, v1.1 adaptive fields, zero-storage/XSS invariants, and link hygiene."""
+"""Validate ohqs-bilingual-scope-wizard forms, 77 city overlays, v1.1 adaptive fields, zero-storage/XSS invariants, and link hygiene."""
 import json
 import re
 import sys
@@ -8,9 +8,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 HELD_STATES = {"UT", "NJ", "CT", "RI", "ID"}
-EXCLUDED_OVERLAYS = {
-    "az-phoenix__work-exempt-from-permit-building-and-electrical",
-}
+EXCLUDED_OVERLAYS: set[str] = set()
 VALID_TIERS = {"light", "standard", "heavy"}
 VALID_PERMIT_REL = {"none", "conditional", "typical"}
 
@@ -29,18 +27,19 @@ def main() -> int:
     ov_doc = json.loads(ov_raw)
     overlays = ov_doc["overlays"]
 
-    assert len(forms) == 59, f"Expected 59 OHQS forms, got {len(forms)}"
+    assert len(forms) == 75, f"Expected 75 OHQS forms, got {len(forms)}"
     for f in forms:
         assert f.get("complexity_tier") in VALID_TIERS, f"Invalid complexity_tier on {f['pack_id']}"
         assert f.get("permit_relevance") in VALID_PERMIT_REL, f"Invalid permit_relevance on {f['pack_id']}"
-    assert ov_doc["total_overlays"] == 76 and len(overlays) == 76, f"Expected 76 overlays, got {len(overlays)}"
+    assert ov_doc["total_overlays"] == 77 and len(overlays) == 77, f"Expected 77 overlays, got {len(overlays)}"
 
     states = {o["state"] for o in overlays}
     cities = {(o["city"], o["state"]) for o in overlays}
     assert len(states) == 46 and "DC" in states and not (states & HELD_STATES), f"Unexpected jurisdictions: {states}"
-    assert len(cities) == 62, f"Expected 62 cities, got {len(cities)}"
+    assert len(cities) == 63, f"Expected 63 cities, got {len(cities)}"
     ov_ids = {o["overlay_id"] for o in overlays}
     assert "fl-tampa__work-exempt-and-express-permits" in ov_ids, "Expected Tampa FL overlay live"
+    assert "az-phoenix__work-exempt-from-permit-building-and-electrical" in ov_ids, "Expected Phoenix AZ overlay live"
     assert not (ov_ids & EXCLUDED_OVERLAYS), "Excluded in_audit overlay leaked"
 
     for o in overlays:
