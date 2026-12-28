@@ -1,0 +1,9 @@
+{
+  "projectTitle": "OHQS Bilingual EN/ES Scope & Permit Readiness Wizard",
+  "description": "Zero-dependency, zero-cookie client-side English/Spanish homeowner scope and municipal .gov permit readiness wizard powered by all 47 OHQS v1.6.0 bilingual forms and 53 published flagship city overlays across 32 U.S. states.",
+  "folders": ["site", "tests"],
+  "rules": [
+    "Preserve every city overlay's verbatim public_disclaimer and official .gov URLs whenever displaying or exporting permit readiness briefs.",
+    "Never collect personal contact details in client storage and never invent local permit rules or dollar prices."
+  ]
+}

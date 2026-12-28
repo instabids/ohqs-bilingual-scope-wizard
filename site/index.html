@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OHQS Bilingual Scope &amp; Permit Readiness Wizard (EN / ES)</title>
+    <meta
+      name="description"
+      content="Zero-dependency, zero-cookie English/Spanish homeowner scope and municipal .gov permit readiness wizard powered by 47 OHQS v1.6.0 bilingual forms and 53 published flagship city overlays across 32 U.S. states."
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0f766e;
+        --accent-soft: #f0fdfa;
+        --notice-bg: #fffbeb;
+        --notice-border: #f59e0b;
+        --notice-ink: #78350f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      header {
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 2rem 1.25rem;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+      .eyebrow {
+        margin: 0;
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5eead4;
+        font-weight: 700;
+      }
+      .lang-switch {
+        display: flex;
+        gap: 0.4rem;
+      }
+      .lang-btn {
+        border: 1px solid #475569;
+        background: #1e293b;
+        color: #f8fafc;
+        border-radius: 999px;
+        padding: 0.34rem 0.85rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .lang-btn.active {
+        background: #14b8a6;
+        border-color: #14b8a6;
+        color: #042f2e;
+      }
+      header h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.85rem;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        margin: 0;
+        color: #cbd5e1;
+        max-width: 82ch;
+        font-size: 0.95rem;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 1.05rem;
+      }
+      .links a {
+        display: inline-block;
+        padding: 0.42rem 0.85rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.84rem;
+        font-weight: 600;
+        background: #1e293b;
+        color: #f8fafc;
+        border: 1px solid #334155;
+      }
+      .links a.primary {
+        background: #14b8a6;
+        border-color: #14b8a6;
+        color: #042f2e;
+      }
+      main {
+        padding: 1.5rem 1.25rem 3rem;
+      }
+      .notice {
+        background: var(--notice-bg);
+        border: 1px solid var(--notice-border);
+        color: var(--notice-ink);
+        border-radius: 10px;
+        padding: 0.8rem 1rem;
+        font-size: 0.86rem;
+        margin-bottom: 1.2rem;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.25rem 1.35rem;
+        margin-bottom: 1.2rem;
+      }
+      .card h2 {
+        margin: 0 0 0.3rem;
+        font-size: 1.18rem;
+      }
+      .sub {
+        margin: 0 0 0.85rem;
+        color: var(--muted);
+        font-size: 0.89rem;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        align-items: center;
+        margin-bottom: 0.9rem;
+      }
+      select, input[type="text"] {
+        padding: 0.46rem 0.7rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        background: #fff;
+        color: var(--ink);
+        max-width: 100%;
+      }
+      .btn {
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .q-card {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #f8fafc;
+        padding: 0.85rem 1rem;
+        margin-top: 0.65rem;
+      }
+      .q-meta {
+        font-size: 0.75rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .q-ask {
+        font-weight: 600;
+        margin: 0.25rem 0 0.5rem;
+      }
+      .opts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .opt-btn {
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        color: #334155;
+        border-radius: 8px;
+        padding: 0.35rem 0.72rem;
+        font-size: 0.84rem;
+        cursor: pointer;
+      }
+      .opt-btn.selected {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .overlay-box {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #f8fafc;
+        padding: 1rem 1.15rem;
+      }
+      .overlay-box h3 {
+        margin: 0 0 0.3rem;
+        font-size: 1.05rem;
+      }
+      .overlay-box h4 {
+        margin: 0.85rem 0 0.3rem;
+        font-size: 0.84rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      .overlay-box ul {
+        margin: 0.25rem 0 0.45rem;
+        padding-left: 1.25rem;
+      }
+      .overlay-box li {
+        margin: 0.2rem 0;
+        font-size: 0.9rem;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.14rem 0.52rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: var(--accent-soft);
+        color: var(--accent);
+        margin-right: 0.35rem;
+      }
+      .disclaimer {
+        margin-top: 0.85rem;
+        padding: 0.75rem 0.95rem;
+        border-radius: 8px;
+        background: var(--notice-bg);
+        border: 1px solid var(--notice-border);
+        color: var(--notice-ink);
+        font-size: 0.84rem;
+      }
+      .source-links a {
+        color: var(--accent);
+        font-weight: 600;
+        word-break: break-all;
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 0.95rem;
+        border-radius: 10px;
+        overflow: auto;
+        max-height: 360px;
+        font-size: 0.82rem;
+        white-space: pre-wrap;
+      }
+      footer {
+        margin-top: 1.75rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--accent);
+      }
+      @media print {
+        header, .no-print { display: none !important; }
+        body { background: #fff; }
+        .card { border: 1px solid #94a3b8; break-inside: avoid; }
+        pre { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; max-height: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="top-bar">
+          <p class="eyebrow" id="ui-eyebrow">InstaBids Labs, Inc. · OHQS v1.6.0 Bilingual Scope &amp; Permit Wizard</p>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" id="lang-en" class="lang-btn active">English</button>
+            <button type="button" id="lang-es" class="lang-btn">Español</button>
+          </div>
+        </div>
+        <h1 id="ui-title">Bilingual Homeowner Scope &amp; Permit Readiness Wizard</h1>
+        <p id="ui-lead">
+          Build one clear English or Spanish written project scope across all 47 Open Home Quote Standard (OHQS v1.6.0) trade forms, check dated official .gov municipal permit rules across 53 flagship overlays in 32 U.S. states, and print or download Markdown and JSON scope sheets — 100% locally in your browser with zero cookies, zero storage, and zero invented prices.
+        </p>
+        <div class="links">
+          <a class="primary" id="link-builder" href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Live Bid-Sheet Builder on instabids.ai</a>
+          <a id="link-coverage" href="https://instabids.ai/us/scope-checklists/coverage" rel="nofollow noopener noreferrer">Live Coverage Matrix</a>
+          <a href="https://instabids.github.io/" rel="noopener noreferrer">InstaBids Open Source Hub</a>
+          <a href="https://github.com/instabids/ohqs-bilingual-scope-wizard" rel="noopener noreferrer">GitHub Repository</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="notice" id="ui-notice">
+        Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it. This wizard runs 100% offline in browser memory with zero cookies, zero browser storage, zero personal contact fields, and zero invented dollar prices.
+      </div>
+
+      <section class="card" aria-label="Step 1 Select Trade and City Overlay">
+        <h2 id="ui-step1-h">1. Choose Your Home Project &amp; Municipal Permit Reference</h2>
+        <p class="sub" id="ui-step1-p">
+          Pick any of the 47 bilingual OHQS v1.6.0 trade packs and optionally select one of the 53 published flagship municipal .gov overlays across 32 states (or use the nationwide permit readiness checklist for any U.S. city).
+        </p>
+        <div class="toolbar no-print">
+          <select id="mode-filter" aria-label="Filter by job mode">
+            <option value="all">All 5 Job Modes</option>
+            <option value="repair">repair</option>
+            <option value="replacement">replacement</option>
+            <option value="installation">installation</option>
+            <option value="renovation">renovation</option>
+            <option value="maintenance">maintenance</option>
+          </select>
+          <select id="pack-select" aria-label="Select OHQS trade pack"></select>
+          <select id="overlay-select" aria-label="Select municipal permit overlay"></select>
+          <button type="button" id="reset-btn" class="btn">Reset Answers</button>
+        </div>
+        <div id="pack-meta" style="font-size:0.85rem;color:var(--muted);">Loading OHQS v1.6.0 snapshot...</div>
+      </section>
+
+      <section class="card" aria-label="Step 2 Bilingual Scope Questions">
+        <h2 id="ui-step2-h">2. Answer Bilingual Scope Questions</h2>
+        <p class="sub" id="ui-step2-p">
+          Follow-up questions appear dynamically using RFC 0001 conditional logic. Choose "Not sure" whenever an item needs a contractor's on-paper clarification.
+        </p>
+        <div id="questions-host"></div>
+      </section>
+
+      <section class="card" aria-label="Step 3 Permit Readiness">
+        <h2 id="ui-step3-h">3. Municipal Permit Readiness &amp; Official .gov References</h2>
+        <p class="sub" id="ui-step3-p">
+          Review dated official .gov permit thresholds and submittal checklists when a flagship overlay is selected, or follow the nationwide building-department checklist below.
+        </p>
+        <div id="overlay-host"></div>
+      </section>
+
+      <section class="card" aria-label="Step 4 Export Scope Sheet">
+        <h2 id="ui-step4-h">4. Print PDF or Export Bilingual Markdown / OHQS JSON</h2>
+        <p class="sub" id="ui-step4-p">
+          Share the same written scope sheet with multiple contractors so written bids can be compared apples to apples before you pick.
+        </p>
+        <div class="toolbar no-print">
+          <button type="button" id="print-btn" class="btn primary">Print / Save PDF</button>
+          <button type="button" id="export-md" class="btn">Download Bilingual Markdown (.md)</button>
+          <button type="button" id="export-json" class="btn">Download OHQS JSON (.json)</button>
+        </div>
+        <pre id="md-preview"></pre>
+      </section>
+
+      <footer>
+        Wizard code: <strong>MIT License</strong>. Bundled OHQS v1.6.0 bilingual forms &amp; 53 flagship municipal permit overlays: <strong>CC BY 4.0</strong> by <strong>InstaBids Labs, Inc.</strong>
+        (<a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>).
+        Zero cookies, zero storage, zero telemetry, zero invented dollar prices.
+      </footer>
+    </main>
+
+    <script>
+      const NOT_SURE = { en: "Not sure", es: "No estoy seguro" };
+      const YES_NO_OPTIONS = [
+        { en: "Yes", es: "Sí" },
+        { en: "No", es: "No" },
+      ];
+      const UI = {
+        en: {
+          eyebrow: "InstaBids Labs, Inc. · OHQS v1.6.0 Bilingual Scope & Permit Wizard",
+          title: "Bilingual Homeowner Scope & Permit Readiness Wizard",
+          lead: "Build one clear English or Spanish written project scope across all 47 Open Home Quote Standard (OHQS v1.6.0) trade forms, check dated official .gov municipal permit rules across 53 flagship overlays in 32 U.S. states, and print or download Markdown and JSON scope sheets — 100% locally in your browser with zero cookies, zero storage, and zero invented prices.",
+          linkBuilder: "Live Bid-Sheet Builder on instabids.ai",
+          linkCoverage: "Live Coverage Matrix",
+          notice: "Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it. This wizard runs 100% offline in browser memory with zero cookies, zero browser storage, zero personal contact fields, and zero invented dollar prices.",
+          step1H: "1. Choose Your Home Project & Municipal Permit Reference",
+          step1P: "Pick any of the 47 bilingual OHQS v1.6.0 trade packs and optionally select one of the 53 published flagship municipal .gov overlays across 32 states (or use the nationwide permit readiness checklist for any U.S. city).",
+          step2H: "2. Answer Bilingual Scope Questions",
+          step2P: "Follow-up questions appear dynamically using RFC 0001 conditional logic. Choose 'Not sure' whenever an item needs a contractor's on-paper clarification.",
+          step3H: "3. Municipal Permit Readiness & Official .gov References",
+          step3P: "Review dated official .gov permit thresholds and submittal checklists when a flagship overlay is selected, or follow the nationwide building-department checklist below.",
+          step4H: "4. Print PDF or Export Bilingual Markdown / OHQS JSON",
+          step4P: "Share the same written scope sheet with multiple contractors so written bids can be compared apples to apples before you pick.",
+          modes: {
+            all: "All 5 Job Modes",
+            repair: "repair",
+            replacement: "replacement",
+            installation: "installation",
+            renovation: "renovation",
+            maintenance: "maintenance",
+          },
+          metaFmt: (form, visLen, matchCount) =>
+            `OHQS v1.6.0 · Pack: ${form.pack_id} v${form.pack_version} · Mode: ${form.job_mode} · Active questions: ${visLen}/${form.questions.length} · Matching .gov overlays: ${matchCount}`,
+          checkedPrefix: "As of",
+          reset: "Reset Answers",
+          print: "Print / Save PDF",
+          exportMd: "Download Bilingual Markdown (.md)",
+          exportJson: "Download OHQS JSON (.json)",
+          nationwideOpt: "Nationwide / Any U.S. City (General Permit Readiness Checklist)",
+          nationwideTitle: "Nationwide U.S. Permit Readiness Checklist",
+          nationwideBullets: [
+            "Confirm directly with your city or county building department (.gov) whether your specific trade scope requires a building, electrical, plumbing, mechanical, or right-of-way permit.",
+            "Ask every bidder to state in writing whether permit filing, plan review, and municipal inspection scheduling are included or excluded.",
+            "Call 811 before any digging, trenching, footing, fence-post, or landscaping excavation.",
+            "Keep HOA architectural-review rules separate from municipal building permits; some projects require both.",
+          ],
+          nationwideDisclaimer: "Local permit and code rules vary by city and county and can change. Verify current requirements directly with your local building department. InstaBids does not check, verify, or require contractor licenses or insurance.",
+          submittalH: "Submittal Checklist",
+          rulesH: "Technical Rules",
+          sourcesH: "Official Primary .gov Sources",
+          hashesH: "SHA-256 Source Capture Hashes",
+          mdStandard: "Standard",
+          mdPack: "Pack",
+          mdLang: "Language",
+          mdSource: "Source",
+          mdHash: "SHA-256",
+          unanswered: "(Not answered yet)",
+          matchTag: "[Matches Trade]",
+        },
+        es: {
+          eyebrow: "InstaBids Labs, Inc. · Asistente Bilingüe de Alcance y Permisos OHQS v1.6.0",
+          title: "Asistente Bilingüe de Alcance del Proyecto y Permisos Municipales",
+          lead: "Construya un alcance escrito claro en español o inglés con los 47 formularios bilingües de Open Home Quote Standard (OHQS v1.6.0), revise reglas municipales oficiales .gov en 53 perfiles de 32 estados de EE. UU. e imprima o descargue hojas en Markdown y JSON — 100% local en su navegador, sin cookies, sin almacenamiento y sin precios inventados.",
+          linkBuilder: "Generador de Hoja de Ofertas en instabids.ai",
+          linkCoverage: "Matriz de Cobertura en Vivo",
+          notice: "Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it. Este asistente funciona 100% sin conexión en la memoria del navegador, sin cookies, sin datos personales y sin precios inventados.",
+          step1H: "1. Elija su Proyecto del Hogar y Referencia de Permisos Municipales",
+          step1P: "Seleccione cualquiera de los 47 paquetes bilingües OHQS v1.6.0 y opcionalmente elija uno de los 53 perfiles municipales oficiales .gov en 32 estados (o use la lista general válida en todo EE. UU.).",
+          step2H: "2. Responda las Preguntas Bilingües de Alcance",
+          step2P: "Las preguntas condicionales aparecen automáticamente según RFC 0001. Elija 'No estoy seguro' cuando un detalle requiera aclaración escrita del contratista.",
+          step3H: "3. Preparación de Permisos Municipales y Fuentes Oficiales .gov",
+          step3P: "Revise requisitos y listas de documentos oficiales .gov del municipio elegido, o siga la lista nacional de verificación antes de pedir permisos.",
+          step4H: "4. Imprimir PDF o Exportar Markdown Bilingüe / JSON OHQS",
+          step4P: "Entregue el mismo alcance escrito a varios contratistas para comparar cotizaciones escritas en igualdad de condiciones antes de elegir.",
+          modes: {
+            all: "Los 5 Modos de Trabajo",
+            repair: "reparación (repair)",
+            replacement: "reemplazo (replacement)",
+            installation: "instalación (installation)",
+            renovation: "renovación (renovation)",
+            maintenance: "mantenimiento (maintenance)",
+          },
+          metaFmt: (form, visLen, matchCount) =>
+            `OHQS v1.6.0 · Paquete: ${form.pack_id} v${form.pack_version} · Modo: ${form.job_mode} · Preguntas activas: ${visLen}/${form.questions.length} · Perfiles .gov coincidentes: ${matchCount}`,
+          checkedPrefix: "Fecha",
+          reset: "Reiniciar Respuestas",
+          print: "Imprimir / Guardar PDF",
+          exportMd: "Descargar Markdown Bilingüe (.md)",
+          exportJson: "Descargar JSON OHQS (.json)",
+          nationwideOpt: "Todo EE. UU. / Cualquier Ciudad (Lista General de Permisos)",
+          nationwideTitle: "Lista Nacional de Preparación de Permisos en EE. UU.",
+          nationwideBullets: [
+            "Confirme directamente con el departamento de construcción (.gov) de su ciudad o condado si el alcance requiere permiso de construcción, eléctrico, plomería o mecánico.",
+            "Pida a cada contratista indicar por escrito si el trámite de permisos, planos e inspecciones municipales está incluido o excluido.",
+            "Llame al 811 antes de cualquier excavación, zanja, zapata, poste de cerca o paisajismo profundo.",
+            "Mantenga las reglas de su asociación (HOA) separadas de los permisos municipales; algunos proyectos requieren ambos.",
+          ],
+          nationwideDisclaimer: "Las normas locales de permisos y códigos varían según la ciudad o condado y pueden cambiar. Verifique los requisitos vigentes directamente con su departamento local de construcción. InstaBids does not check, verify, or require contractor licenses or insurance.",
+          submittalH: "Lista de Documentos Requeridos",
+          rulesH: "Reglas Técnicas",
+          sourcesH: "Fuentes Oficiales Primarias (.gov)",
+          hashesH: "Hashes SHA-256 de Captura de Fuentes",
+          mdStandard: "Estándar",
+          mdPack: "Paquete",
+          mdLang: "Idioma",
+          mdSource: "Fuente",
+          mdHash: "SHA-256",
+          unanswered: "(Sin responder todavía)",
+          matchTag: "[Coincide con el Oficio]",
+        },
+      };
+
+      const state = {
+        forms: [],
+        overlays: [],
+        lang: "en",
+        mode: "all",
+        packId: "roof.replacement",
+        overlayId: "",
+        answers: {},
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function tokenize(val) {
+        return " " + String(val).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim() + " ";
+      }
+
+      function textOf(obj) {
+        if (!obj) return "";
+        if (typeof obj === "string") return obj;
+        return state.lang === "es" ? obj.es || obj.en || "" : obj.en || obj.es || "";
+      }
+
+      function currentForm() {
+        return state.forms.find((f) => f.pack_id === state.packId) || state.forms[0];
+      }
+
+      function currentOverlay() {
+        return state.overlays.find((o) => o.overlay_id === state.overlayId) || null;
+      }
+
+      function isNotSure(val) {
+        return val === NOT_SURE.en || val === NOT_SURE.es;
+      }
+
+      function localizedAnswer(q, raw) {
+        if (typeof raw !== "string" || !raw.trim()) return "";
+        if (isNotSure(raw)) return NOT_SURE[state.lang];
+        if (q.answer.type === "choice" && Array.isArray(q.answer.options)) {
+          const hit = q.answer.options.find((o) => o.en === raw || o.es === raw);
+          if (hit) return textOf(hit);
+        }
+        if (q.answer.type === "yes_no") {
+          const hit = YES_NO_OPTIONS.find((o) => o.en === raw || o.es === raw);
+          if (hit) return textOf(hit);
+        }
+        return raw.trim();
+      }
+
+      function visibleQuestions(form) {
+        const seen = new Map();
+        return form.questions.filter((q) => {
+          if (q.when) {
+            const parent = seen.get(q.when.question);
+            const raw = state.answers[q.when.question];
+            if (!parent || typeof raw !== "string" || !raw.trim()) return false;
+            const opts = parent.answer.type === "yes_no" ? YES_NO_OPTIONS : (parent.answer.options || []);
+            const opt = opts.find((o) => o.en === raw || o.es === raw);
+            const hay = tokenize(opt ? opt.en : raw);
+            if (!q.when.any_of.some((p) => hay.includes(tokenize(p)))) return false;
+          }
+          seen.set(q.id, q);
+          return true;
+        });
+      }
+
+      function applyUiCopy() {
+        const t = UI[state.lang];
+        document.documentElement.lang = state.lang;
+        el("ui-eyebrow").textContent = t.eyebrow;
+        el("ui-title").textContent = t.title;
+        el("ui-lead").textContent = t.lead;
+        el("link-builder").textContent = t.linkBuilder;
+        el("link-coverage").textContent = t.linkCoverage;
+        el("ui-notice").textContent = t.notice;
+        el("ui-step1-h").textContent = t.step1H;
+        el("ui-step1-p").textContent = t.step1P;
+        el("ui-step2-h").textContent = t.step2H;
+        el("ui-step2-p").textContent = t.step2P;
+        el("ui-step3-h").textContent = t.step3H;
+        el("ui-step3-p").textContent = t.step3P;
+        el("ui-step4-h").textContent = t.step4H;
+        el("ui-step4-p").textContent = t.step4P;
+        for (const opt of el("mode-filter").options) {
+          if (t.modes[opt.value]) opt.textContent = t.modes[opt.value];
+        }
+        el("reset-btn").textContent = t.reset;
+        el("print-btn").textContent = t.print;
+        el("export-md").textContent = t.exportMd;
+        el("export-json").textContent = t.exportJson;
+      }
+
+      function populatePackSelect() {
+        const sel = el("pack-select");
+        const filtered = state.forms.filter((f) => state.mode === "all" || f.job_mode === state.mode);
+        sel.textContent = "";
+        for (const f of filtered) {
+          const opt = document.createElement("option");
+          opt.value = f.pack_id;
+          opt.textContent = `${f.pack_id} (${f.questions.length} Qs)`;
+          sel.appendChild(opt);
+        }
+        if (!filtered.some((f) => f.pack_id === state.packId) && filtered[0]) {
+          state.packId = filtered[0].pack_id;
+          state.answers = {};
+        }
+        sel.value = state.packId;
+      }
+
+      function populateOverlaySelect() {
+        const sel = el("overlay-select");
+        const t = UI[state.lang];
+        sel.textContent = "";
+        const anyOpt = document.createElement("option");
+        anyOpt.value = "";
+        anyOpt.textContent = t.nationwideOpt;
+        sel.appendChild(anyOpt);
+
+        const matching = state.overlays.filter((o) => (o.pack_ids || []).includes(state.packId));
+        const others = state.overlays.filter((o) => !(o.pack_ids || []).includes(state.packId));
+
+        for (const o of [...matching, ...others]) {
+          const opt = document.createElement("option");
+          opt.value = o.overlay_id;
+          const prefix = matching.includes(o) ? `${t.matchTag} ` : "";
+          opt.textContent = `${prefix}${o.city}, ${o.state} — ${o.trade_slug}`;
+          sel.appendChild(opt);
+        }
+        sel.value = state.overlayId;
+      }
+
+      function renderQuestions() {
+        const form = currentForm();
+        if (!form) return;
+        const t = UI[state.lang];
+        const vis = visibleQuestions(form);
+        const matchCount = state.overlays.filter((o) => (o.pack_ids || []).includes(form.pack_id)).length;
+        el("pack-meta").textContent = t.metaFmt(form, vis.length, matchCount);
+
+        const host = el("questions-host");
+        host.textContent = "";
+        const nsLabel = NOT_SURE[state.lang];
+
+        for (const q of vis) {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          const meta = document.createElement("div");
+          meta.className = "q-meta";
+          meta.textContent = `${q.id} · ${q.priority} · ${q.answer.type}`;
+          const ask = document.createElement("div");
+          ask.className = "q-ask";
+          ask.textContent = textOf(q.ask);
+          card.appendChild(meta);
+          card.appendChild(ask);
+
+          const cur = state.answers[q.id] || "";
+          const buttonChoices =
+            q.answer.type === "choice" && Array.isArray(q.answer.options)
+              ? q.answer.options
+              : q.answer.type === "yes_no"
+                ? YES_NO_OPTIONS
+                : null;
+
+          if (buttonChoices) {
+            const opts = document.createElement("div");
+            opts.className = "opts";
+            for (const o of buttonChoices) {
+              const label = textOf(o);
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "opt-btn" + (cur === label || cur === o.en || cur === o.es ? " selected" : "");
+              btn.textContent = label;
+              btn.addEventListener("click", () => {
+                state.answers[q.id] = label;
+                renderAll();
+              });
+              opts.appendChild(btn);
+            }
+            const ns = document.createElement("button");
+            ns.type = "button";
+            ns.className = "opt-btn" + (isNotSure(cur) ? " selected" : "");
+            ns.textContent = nsLabel;
+            ns.addEventListener("click", () => {
+              state.answers[q.id] = nsLabel;
+              renderAll();
+            });
+            opts.appendChild(ns);
+            card.appendChild(opts);
+          } else {
+            const row = document.createElement("div");
+            row.className = "opts";
+            const inp = document.createElement("input");
+            inp.type = "text";
+            inp.style.flex = "1";
+            inp.style.minWidth = "220px";
+            inp.value = isNotSure(cur) ? nsLabel : cur;
+            inp.placeholder = textOf(q.label);
+            inp.addEventListener("input", (e) => {
+              state.answers[q.id] = e.target.value;
+              renderPreview();
+            });
+            const ns = document.createElement("button");
+            ns.type = "button";
+            ns.className = "opt-btn" + (isNotSure(cur) ? " selected" : "");
+            ns.textContent = nsLabel;
+            ns.addEventListener("click", () => {
+              state.answers[q.id] = nsLabel;
+              renderAll();
+            });
+            row.appendChild(inp);
+            row.appendChild(ns);
+            card.appendChild(row);
+          }
+          host.appendChild(card);
+        }
+      }
+
+      function renderOverlay() {
+        const host = el("overlay-host");
+        host.textContent = "";
+        const t = UI[state.lang];
+        const ov = currentOverlay();
+
+        const box = document.createElement("div");
+        box.className = "overlay-box";
+
+        if (!ov) {
+          const h3 = document.createElement("h3");
+          h3.textContent = t.nationwideTitle;
+          box.appendChild(h3);
+          const ul = document.createElement("ul");
+          for (const b of t.nationwideBullets) {
+            const li = document.createElement("li");
+            li.textContent = b;
+            ul.appendChild(li);
+          }
+          box.appendChild(ul);
+          const disc = document.createElement("div");
+          disc.className = "disclaimer";
+          disc.textContent = t.nationwideDisclaimer;
+          box.appendChild(disc);
+          host.appendChild(box);
+          return;
+        }
+
+        const h3 = document.createElement("h3");
+        h3.textContent = `${ov.city}, ${ov.state} — ${ov.local_building_department}`;
+        box.appendChild(h3);
+
+        const badges = document.createElement("div");
+        for (const txt of [ov.overlay_id, `${t.checkedPrefix}: ${ov.checked_on}`, ov.license]) {
+          const sp = document.createElement("span");
+          sp.className = "badge";
+          sp.textContent = txt;
+          badges.appendChild(sp);
+        }
+        box.appendChild(badges);
+
+        const summary = document.createElement("p");
+        summary.style.margin = "0.6rem 0";
+        summary.textContent = textOf(ov.permit_required_summary);
+        box.appendChild(summary);
+
+        if ((ov.submittal_checklist || []).length) {
+          const h4 = document.createElement("h4");
+          h4.textContent = t.submittalH;
+          box.appendChild(h4);
+          const ul = document.createElement("ul");
+          for (const item of ov.submittal_checklist) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ul.appendChild(li);
+          }
+          box.appendChild(ul);
+        }
+
+        if ((ov.technical_rules || []).length) {
+          const h4 = document.createElement("h4");
+          h4.textContent = t.rulesH;
+          box.appendChild(h4);
+          const ul = document.createElement("ul");
+          for (const item of ov.technical_rules) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ul.appendChild(li);
+          }
+          box.appendChild(ul);
+        }
+
+        const sh4 = document.createElement("h4");
+        sh4.textContent = t.sourcesH;
+        box.appendChild(sh4);
+        const sul = document.createElement("ul");
+        sul.className = "source-links";
+        for (const u of ov.source_urls || []) {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = u;
+          a.rel = "noopener noreferrer";
+          a.textContent = u;
+          li.appendChild(a);
+          sul.appendChild(li);
+        }
+        box.appendChild(sul);
+
+        const hashes = Object.entries(ov.capture_sha256s || {});
+        if (hashes.length) {
+          const hh4 = document.createElement("h4");
+          hh4.textContent = t.hashesH;
+          box.appendChild(hh4);
+          const hul = document.createElement("ul");
+          for (const [k, digest] of hashes) {
+            const li = document.createElement("li");
+            const code = document.createElement("code");
+            code.textContent = `${k}: ${digest}`;
+            li.appendChild(code);
+            hul.appendChild(li);
+          }
+          box.appendChild(hul);
+        }
+
+        const disc = document.createElement("div");
+        disc.className = "disclaimer";
+        disc.textContent = ov.public_disclaimer;
+        box.appendChild(disc);
+        host.appendChild(box);
+      }
+
+      function buildScopePacket() {
+        const form = currentForm();
+        const vis = visibleQuestions(form);
+        const answers = {};
+        for (const q of vis) {
+          const v = localizedAnswer(q, state.answers[q.id]);
+          if (v) answers[q.id] = v;
+        }
+        const ov = currentOverlay();
+        return {
+          schema_version: "1.0",
+          ohqs_snapshot: "1.6.0",
+          lang: state.lang,
+          pack_id: form.pack_id,
+          pack_version: form.pack_version,
+          job_mode: form.job_mode,
+          answers,
+          city_overlay: ov
+            ? {
+                overlay_id: ov.overlay_id,
+                city: ov.city,
+                state: ov.state,
+                local_building_department: ov.local_building_department,
+                source_urls: ov.source_urls,
+                capture_sha256s: ov.capture_sha256s || {},
+                public_disclaimer: ov.public_disclaimer,
+              }
+            : null,
+        };
+      }
+
+      function buildMarkdown() {
+        const form = currentForm();
+        const vis = visibleQuestions(form);
+        const t = UI[state.lang];
+        const ov = currentOverlay();
+        const lines = [
+          `# ${state.lang === "es" ? "Alcance Escrito del Proyecto" : "Written Home Project Scope"} (${form.pack_id})`,
+          "",
+          `- ${t.mdStandard}: Open Home Quote Standard (OHQS v1.6.0)`,
+          `- ${t.mdPack}: \`${form.pack_id}\` v${form.pack_version} (\`${form.job_mode}\`)`,
+          `- ${t.mdLang}: \`${state.lang}\``,
+          "",
+          `## ${state.lang === "es" ? "Respuestas de Alcance" : "Scope Answers"}`,
+          "",
+        ];
+        for (const q of vis) {
+          const val = localizedAnswer(q, state.answers[q.id]) || t.unanswered;
+          lines.push(`- **${textOf(q.ask)}** ${val}`);
+        }
+        lines.push("", `## ${t.step3H}`, "");
+        if (ov) {
+          lines.push(`- **${ov.city}, ${ov.state}:** ${ov.local_building_department}`);
+          lines.push(`- **${state.lang === "es" ? "Resumen" : "Summary"}:** ${textOf(ov.permit_required_summary)}`);
+          for (const u of ov.source_urls || []) lines.push(`- ${t.mdSource}: ${u}`);
+          for (const [k, digest] of Object.entries(ov.capture_sha256s || {})) {
+            lines.push(`- ${t.mdHash} (\`${k}\`): \`${digest}\``);
+          }
+          lines.push("", `> ${ov.public_disclaimer}`);
+        } else {
+          for (const b of t.nationwideBullets) lines.push(`- ${b}`);
+          lines.push("", `> ${t.nationwideDisclaimer}`);
+        }
+        return lines.join("\n") + "\n";
+      }
+
+      function renderPreview() {
+        el("md-preview").textContent = buildMarkdown();
+      }
+
+      function renderAll() {
+        applyUiCopy();
+        populateOverlaySelect();
+        renderQuestions();
+        renderOverlay();
+        renderPreview();
+      }
+
+      function downloadBlob(content, mime, filename) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      el("lang-en").addEventListener("click", () => {
+        state.lang = "en";
+        el("lang-en").classList.add("active");
+        el("lang-es").classList.remove("active");
+        renderAll();
+      });
+      el("lang-es").addEventListener("click", () => {
+        state.lang = "es";
+        el("lang-es").classList.add("active");
+        el("lang-en").classList.remove("active");
+        renderAll();
+      });
+      el("mode-filter").addEventListener("change", (e) => {
+        state.mode = e.target.value;
+        populatePackSelect();
+        renderAll();
+      });
+      el("pack-select").addEventListener("change", (e) => {
+        state.packId = e.target.value;
+        state.answers = {};
+        renderAll();
+      });
+      el("overlay-select").addEventListener("change", (e) => {
+        state.overlayId = e.target.value;
+        renderOverlay();
+        renderPreview();
+      });
+      el("reset-btn").addEventListener("click", () => {
+        state.answers = {};
+        renderAll();
+      });
+      el("print-btn").addEventListener("click", () => window.print());
+      el("export-md").addEventListener("click", () => {
+        downloadBlob(buildMarkdown(), "text/markdown;charset=utf-8", `ohqs-scope-${state.packId}-${state.lang}.md`);
+      });
+      el("export-json").addEventListener("click", () => {
+        downloadBlob(JSON.stringify(buildScopePacket(), null, 2) + "\n", "application/json", `ohqs-scope-${state.packId}-${state.lang}.json`);
+      });
+
+      Promise.all([
+        fetch("./forms.json").then((r) => r.json()),
+        fetch("./city-overlays.v1.json").then((r) => r.json()),
+      ]).then(([forms, ovDoc]) => {
+        state.forms = forms;
+        state.overlays = ovDoc.overlays || [];
+        populatePackSelect();
+        renderAll();
+      });
+    </script>
+  </body>
+</html>
