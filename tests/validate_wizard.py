@@ -27,7 +27,7 @@ def main() -> int:
     ov_doc = json.loads(ov_raw)
     overlays = ov_doc["overlays"]
 
-    assert len(forms) == 91, f"Expected 91 OHQS forms, got {len(forms)}"
+    assert len(forms) == 95, f"Expected 95 OHQS forms, got {len(forms)}"
     for f in forms:
         assert f.get("complexity_tier") in VALID_TIERS, f"Invalid complexity_tier on {f['pack_id']}"
         assert f.get("permit_relevance") in VALID_PERMIT_REL, f"Invalid permit_relevance on {f['pack_id']}"
