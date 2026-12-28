@@ -25,7 +25,7 @@ def main() -> int:
     ov_doc = json.loads(ov_raw)
     overlays = ov_doc["overlays"]
 
-    assert len(forms) == 47, f"Expected 47 OHQS forms, got {len(forms)}"
+    assert len(forms) == 50, f"Expected 50 OHQS forms, got {len(forms)}"
     assert ov_doc["total_overlays"] == 57 and len(overlays) == 57, f"Expected 57 overlays, got {len(overlays)}"
 
     states = {o["state"] for o in overlays}
