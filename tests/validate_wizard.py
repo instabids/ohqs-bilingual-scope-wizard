@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-bilingual-scope-wizard forms, 57 city overlays, zero-storage/XSS invariants, and link hygiene."""
+"""Validate ohqs-bilingual-scope-wizard forms, 67 city overlays, zero-storage/XSS invariants, and link hygiene."""
 import json
 import re
 import sys
@@ -25,13 +25,13 @@ def main() -> int:
     ov_doc = json.loads(ov_raw)
     overlays = ov_doc["overlays"]
 
-    assert len(forms) == 50, f"Expected 50 OHQS forms, got {len(forms)}"
-    assert ov_doc["total_overlays"] == 57 and len(overlays) == 57, f"Expected 57 overlays, got {len(overlays)}"
+    assert len(forms) == 55, f"Expected 55 OHQS forms, got {len(forms)}"
+    assert ov_doc["total_overlays"] == 67 and len(overlays) == 67, f"Expected 67 overlays, got {len(overlays)}"
 
     states = {o["state"] for o in overlays}
     cities = {(o["city"], o["state"]) for o in overlays}
-    assert len(states) == 36 and "DC" in states and not (states & HELD_STATES), f"Unexpected jurisdictions: {states}"
-    assert len(cities) == 43, f"Expected 43 cities, got {len(cities)}"
+    assert len(states) == 46 and "DC" in states and not (states & HELD_STATES), f"Unexpected jurisdictions: {states}"
+    assert len(cities) == 53, f"Expected 53 cities, got {len(cities)}"
     assert not ({o["overlay_id"] for o in overlays} & EXCLUDED_OVERLAYS), "Wave 9 in_audit overlay leaked"
 
     for o in overlays:
@@ -44,7 +44,7 @@ def main() -> int:
             p = urlparse(u)
             host = (p.hostname or "").lower()
             assert p.scheme == "https" and (
-                host.endswith(".gov") or host.endswith(".fl.us") or host == "flrules.org"
+                host.endswith(".gov") or host.endswith(".fl.us") or host in {"flrules.org", "www.davenportiowa.com"}
             ), f"Non-official source URL: {u}"
 
     # Verify zero client storage, zero innerHTML, bilingual support, print CSS, and canonical links
