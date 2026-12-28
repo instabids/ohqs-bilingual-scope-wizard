@@ -6,7 +6,7 @@
     <title>OHQS Bilingual Scope &amp; Permit Readiness Wizard (EN / ES)</title>
     <meta
       name="description"
-      content="Zero-dependency, zero-cookie English/Spanish homeowner scope and municipal .gov permit readiness wizard powered by 59 OHQS v1.11.2 bilingual forms and 75 published flagship city overlays across 45 U.S. states + DC."
+      content="Zero-dependency, zero-cookie English/Spanish homeowner scope and municipal .gov permit readiness wizard powered by 59 OHQS v1.12.0 adaptive bilingual forms and 76 published flagship city overlays across 45 U.S. states + DC (62 cities), with 1-tap Print/PDF and Markdown Send to Any Contractor bid sheets."
     />
     <style>
       :root {
@@ -236,6 +236,9 @@
         color: var(--accent);
         margin-right: 0.35rem;
       }
+      .badge.tier-light { background: #dcfce7; color: #166534; }
+      .badge.tier-standard { background: #e0f2fe; color: #075985; }
+      .badge.tier-heavy { background: #fef3c7; color: #92400e; }
       .disclaimer {
         margin-top: 0.85rem;
         padding: 0.75rem 0.95rem;
@@ -282,7 +285,7 @@
     <header>
       <div class="wrap">
         <div class="top-bar">
-          <p class="eyebrow" id="ui-eyebrow">InstaBids Labs, Inc. · OHQS v1.11.2 Bilingual Scope &amp; Permit Wizard</p>
+          <p class="eyebrow" id="ui-eyebrow">InstaBids Labs, Inc. · OHQS v1.12.0 Bilingual Scope &amp; Permit Wizard</p>
           <div class="lang-switch" role="group" aria-label="Language switch">
             <button type="button" id="lang-en" class="lang-btn active">English</button>
             <button type="button" id="lang-es" class="lang-btn">Español</button>
@@ -290,7 +293,7 @@
         </div>
         <h1 id="ui-title">Bilingual Homeowner Scope &amp; Permit Readiness Wizard</h1>
         <p id="ui-lead">
-          Build one clear English or Spanish written project scope across all 59 Open Home Quote Standard (OHQS v1.11.2) trade forms, check dated official .gov municipal permit rules across 75 flagship overlays in 45 U.S. states + DC, and print or download Markdown and JSON scope sheets — 100% locally in your browser with zero cookies, zero storage, and zero invented prices.
+          Build one clear English or Spanish written project scope across all 59 Open Home Quote Standard (OHQS v1.12.0) adaptive trade forms, automatically streamline permit clutter on light routine jobs or check dated official .gov municipal permit rules across 76 flagship overlays in 45 U.S. states + DC (62 cities), and use 1-tap Send to Any Contractor Print/PDF or Markdown bid sheets — 100% locally in your browser with zero cookies, zero storage, and zero invented prices.
         </p>
         <div class="links">
           <a class="primary" id="link-builder" href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Live Bid-Sheet Builder on instabids.ai</a>
@@ -309,7 +312,7 @@
       <section class="card" aria-label="Step 1 Select Trade and City Overlay">
         <h2 id="ui-step1-h">1. Choose Your Home Project &amp; Municipal Permit Reference</h2>
         <p class="sub" id="ui-step1-p">
-          Pick any of the 59 bilingual OHQS v1.11.2 trade packs and optionally select one of the 75 published flagship municipal .gov overlays across 45 states + DC (or use the nationwide permit readiness checklist for any U.S. city).
+          Pick any of the 59 bilingual OHQS v1.12.0 trade packs and optionally select one of the 76 published flagship municipal .gov overlays across 45 states + DC / 62 cities (routine light jobs automatically hide heavy permit clutter unless you toggle it open).
         </p>
         <div class="toolbar no-print">
           <select id="mode-filter" aria-label="Filter by job mode">
@@ -324,7 +327,8 @@
           <select id="overlay-select" aria-label="Select municipal permit overlay"></select>
           <button type="button" id="reset-btn" class="btn">Reset Answers</button>
         </div>
-        <div id="pack-meta" style="font-size:0.85rem;color:var(--muted);">Loading OHQS v1.11.2 snapshot...</div>
+        <div id="pack-badges" style="margin-bottom:0.4rem;"></div>
+        <div id="pack-meta" style="font-size:0.85rem;color:var(--muted);">Loading OHQS v1.12.0 snapshot...</div>
       </section>
 
       <section class="card" aria-label="Step 2 Bilingual Scope Questions">
@@ -335,7 +339,7 @@
         <div id="questions-host"></div>
       </section>
 
-      <section class="card" aria-label="Step 3 Permit Readiness">
+      <section class="card" id="step3-card" aria-label="Step 3 Permit Readiness">
         <h2 id="ui-step3-h">3. Municipal Permit Readiness &amp; Official .gov References</h2>
         <p class="sub" id="ui-step3-p">
           Review dated official .gov permit thresholds and submittal checklists when a flagship overlay is selected, or follow the nationwide building-department checklist below.
@@ -344,20 +348,20 @@
       </section>
 
       <section class="card" aria-label="Step 4 Export Scope Sheet">
-        <h2 id="ui-step4-h">4. Print PDF or Export Bilingual Markdown / OHQS JSON</h2>
+        <h2 id="ui-step4-h">4. Send to Any Contractor — 1-Tap Print/PDF, Markdown &amp; OHQS JSON</h2>
         <p class="sub" id="ui-step4-p">
           Share the same written scope sheet with multiple contractors so written bids can be compared apples to apples before you pick.
         </p>
         <div class="toolbar no-print">
-          <button type="button" id="print-btn" class="btn primary">Print / Save PDF</button>
-          <button type="button" id="export-md" class="btn">Download Bilingual Markdown (.md)</button>
+          <button type="button" id="print-btn" class="btn primary">Send to Any Contractor: Print / Save PDF</button>
+          <button type="button" id="export-md" class="btn">Send to Any Contractor: Download Markdown (.md)</button>
           <button type="button" id="export-json" class="btn">Download OHQS JSON (.json)</button>
         </div>
         <pre id="md-preview"></pre>
       </section>
 
       <footer>
-        Wizard code: <strong>MIT License</strong>. Bundled OHQS v1.11.2 bilingual forms &amp; 75 flagship municipal permit overlays: <strong>CC BY 4.0</strong> by <strong>InstaBids Labs, Inc.</strong>
+        Wizard code: <strong>MIT License</strong>. Bundled OHQS v1.12.0 bilingual forms &amp; 76 flagship municipal permit overlays (62 cities): <strong>CC BY 4.0</strong> by <strong>InstaBids Labs, Inc.</strong>
         (<a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>).
         Zero cookies, zero storage, zero telemetry, zero invented dollar prices.
       </footer>
@@ -371,19 +375,19 @@
       ];
       const UI = {
         en: {
-          eyebrow: "InstaBids Labs, Inc. · OHQS v1.11.2 Bilingual Scope & Permit Wizard",
+          eyebrow: "InstaBids Labs, Inc. · OHQS v1.12.0 Bilingual Scope & Permit Wizard",
           title: "Bilingual Homeowner Scope & Permit Readiness Wizard",
-          lead: "Build one clear English or Spanish written project scope across all 59 Open Home Quote Standard (OHQS v1.11.2) trade forms, check dated official .gov municipal permit rules across 75 flagship overlays in 45 U.S. states + DC, and print or download Markdown and JSON scope sheets — 100% locally in your browser with zero cookies, zero storage, and zero invented prices.",
+          lead: "Build one clear English or Spanish written project scope across all 59 Open Home Quote Standard (OHQS v1.12.0) adaptive trade forms, automatically hide permit clutter on light routine jobs or check dated official .gov municipal permit rules across 76 flagship overlays in 45 U.S. states + DC (62 cities), and use 1-tap Send to Any Contractor Print/PDF or Markdown bid sheets — 100% locally in your browser with zero cookies, zero storage, and zero invented prices.",
           linkBuilder: "Live Bid-Sheet Builder on instabids.ai",
           linkCoverage: "Live Coverage Matrix",
           notice: "Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it. This wizard runs 100% offline in browser memory with zero cookies, zero browser storage, zero personal contact fields, and zero invented dollar prices.",
           step1H: "1. Choose Your Home Project & Municipal Permit Reference",
-          step1P: "Pick any of the 59 bilingual OHQS v1.11.2 trade packs and optionally select one of the 75 published flagship municipal .gov overlays across 45 states + DC (or use the nationwide permit readiness checklist for any U.S. city).",
+          step1P: "Pick any of the 59 bilingual OHQS v1.12.0 trade packs and optionally select one of the 76 published flagship municipal .gov overlays across 45 states + DC / 62 cities (routine light jobs automatically hide heavy permit clutter unless you toggle it open).",
           step2H: "2. Answer Bilingual Scope Questions",
           step2P: "Follow-up questions appear dynamically using RFC 0001 conditional logic. Choose 'Not sure' whenever an item needs a contractor's on-paper clarification.",
           step3H: "3. Municipal Permit Readiness & Official .gov References",
           step3P: "Review dated official .gov permit thresholds and submittal checklists when a flagship overlay is selected, or follow the nationwide building-department checklist below.",
-          step4H: "4. Print PDF or Export Bilingual Markdown / OHQS JSON",
+          step4H: "4. Send to Any Contractor — 1-Tap Print/PDF, Markdown & OHQS JSON",
           step4P: "Share the same written scope sheet with multiple contractors so written bids can be compared apples to apples before you pick.",
           modes: {
             all: "All 5 Job Modes",
@@ -393,12 +397,18 @@
             renovation: "renovation",
             maintenance: "maintenance",
           },
+          tierLabels: { light: "Routine / Light", standard: "Standard", heavy: "Heavy / Structural" },
+          permLabels: { none: "Permits: Typically None", conditional: "Permits: Conditional", typical: "Permits: Typical" },
+          lightPermitTitle: "Routine Job — Heavy Municipal Permit Clutter Hidden",
+          lightPermitBody: "This OHQS v1.12.0 scope is classified as a light or no-permit-typical job. You can send your written scope directly to any contractor, or reveal the municipal permit lookup if local HOA or city rules apply.",
+          showPermitBtn: "Show municipal permit lookup anyway",
+          hidePermitBtn: "Hide permit clutter",
           metaFmt: (form, visLen, matchCount) =>
-            `OHQS v1.11.2 · Pack: ${form.pack_id} v${form.pack_version} · Mode: ${form.job_mode} · Active questions: ${visLen}/${form.questions.length} · Matching .gov overlays: ${matchCount}`,
+            `OHQS v1.12.0 · Pack: ${form.pack_id} v${form.pack_version} · Mode: ${form.job_mode} · Active questions: ${visLen}/${form.questions.length} · Matching .gov overlays: ${matchCount}`,
           checkedPrefix: "As of",
           reset: "Reset Answers",
-          print: "Print / Save PDF",
-          exportMd: "Download Bilingual Markdown (.md)",
+          print: "Send to Any Contractor: Print / Save PDF",
+          exportMd: "Send to Any Contractor: Download Markdown (.md)",
           exportJson: "Download OHQS JSON (.json)",
           nationwideOpt: "Nationwide / Any U.S. City (General Permit Readiness Checklist)",
           nationwideTitle: "Nationwide U.S. Permit Readiness Checklist",
@@ -422,19 +432,19 @@
           matchTag: "[Matches Trade]",
         },
         es: {
-          eyebrow: "InstaBids Labs, Inc. · Asistente Bilingüe de Alcance y Permisos OHQS v1.11.2",
+          eyebrow: "InstaBids Labs, Inc. · Asistente Bilingüe de Alcance y Permisos OHQS v1.12.0",
           title: "Asistente Bilingüe de Alcance del Proyecto y Permisos Municipales",
-          lead: "Construya un alcance escrito claro en español o inglés con los 59 formularios bilingües de Open Home Quote Standard (OHQS v1.11.2), revise reglas municipales oficiales .gov en 75 perfiles de 45 estados + DC de EE. UU. e imprima o descargue hojas en Markdown y JSON — 100% local en su navegador, sin cookies, sin almacenamiento y sin precios inventados.",
+          lead: "Construya un alcance escrito claro en español o inglés con los 59 formularios adaptativos de Open Home Quote Standard (OHQS v1.12.0), oculte automáticamente trámites pesados en trabajos ligeros o revise reglas municipales oficiales .gov en 76 perfiles de 45 estados + DC (62 ciudades), y use hojas Enviar a Cualquier Contratista en PDF o Markdown en 1 toque — 100% local en su navegador, sin cookies, sin almacenamiento y sin precios inventados.",
           linkBuilder: "Generador de Hoja de Ofertas en instabids.ai",
           linkCoverage: "Matriz de Cobertura en Vivo",
           notice: "Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it. Este asistente funciona 100% sin conexión en la memoria del navegador, sin cookies, sin datos personales y sin precios inventados.",
           step1H: "1. Elija su Proyecto del Hogar y Referencia de Permisos Municipales",
-          step1P: "Seleccione cualquiera de los 59 paquetes bilingües OHQS v1.11.2 y opcionalmente elija uno de los 75 perfiles municipales oficiales en 45 estados + DC (o use la lista general válida en todo EE. UU.).",
+          step1P: "Seleccione cualquiera de los 59 paquetes bilingües OHQS v1.12.0 y opcionalmente elija uno de los 76 perfiles municipales oficiales en 45 estados + DC / 62 ciudades (los trabajos ligeros ocultan automáticamente permisos innecesarios).",
           step2H: "2. Responda las Preguntas Bilingües de Alcance",
           step2P: "Las preguntas condicionales aparecen automáticamente según RFC 0001. Elija 'No estoy seguro' cuando un detalle requiera aclaración escrita del contratista.",
           step3H: "3. Preparación de Permisos Municipales y Fuentes Oficiales .gov",
           step3P: "Revise requisitos y listas de documentos oficiales .gov del municipio elegido, o siga la lista nacional de verificación antes de pedir permisos.",
-          step4H: "4. Imprimir PDF o Exportar Markdown Bilingüe / JSON OHQS",
+          step4H: "4. Enviar a Cualquier Contratista — Imprimir PDF, Markdown y JSON OHQS",
           step4P: "Entregue el mismo alcance escrito a varios contratistas para comparar cotizaciones escritas en igualdad de condiciones antes de elegir.",
           modes: {
             all: "Los 5 Modos de Trabajo",
@@ -444,12 +454,18 @@
             renovation: "renovación (renovation)",
             maintenance: "mantenimiento (maintenance)",
           },
+          tierLabels: { light: "Rutinario / Ligero", standard: "Estándar", heavy: "Complejo / Estructural" },
+          permLabels: { none: "Permisos: Generalmente Ninguno", conditional: "Permisos: Condicional", typical: "Permisos: Habitual" },
+          lightPermitTitle: "Trabajo Rutinario — Detalles Pesados de Permisos Ocultos",
+          lightPermitBody: "Este alcance OHQS v1.12.0 está clasificado como trabajo ligero o sin permiso habitual. Puede enviar su alcance escrito directamente a cualquier contratista o abrir la consulta municipal si su ciudad o HOA lo requiere.",
+          showPermitBtn: "Mostrar consulta de permisos municipales de todos modos",
+          hidePermitBtn: "Ocultar detalles de permisos",
           metaFmt: (form, visLen, matchCount) =>
-            `OHQS v1.11.2 · Paquete: ${form.pack_id} v${form.pack_version} · Modo: ${form.job_mode} · Preguntas activas: ${visLen}/${form.questions.length} · Perfiles .gov coincidentes: ${matchCount}`,
+            `OHQS v1.12.0 · Paquete: ${form.pack_id} v${form.pack_version} · Modo: ${form.job_mode} · Preguntas activas: ${visLen}/${form.questions.length} · Perfiles .gov coincidentes: ${matchCount}`,
           checkedPrefix: "Fecha",
           reset: "Reiniciar Respuestas",
-          print: "Imprimir / Guardar PDF",
-          exportMd: "Descargar Markdown Bilingüe (.md)",
+          print: "Enviar a Cualquier Contratista: Imprimir / PDF",
+          exportMd: "Enviar a Cualquier Contratista: Descargar Markdown (.md)",
           exportJson: "Descargar JSON OHQS (.json)",
           nationwideOpt: "Todo EE. UU. / Cualquier Ciudad (Lista General de Permisos)",
           nationwideTitle: "Lista Nacional de Preparación de Permisos en EE. UU.",
@@ -481,6 +497,7 @@
         mode: "all",
         packId: "roof.replacement",
         overlayId: "",
+        showLightPermits: false,
         answers: {},
       };
 
@@ -604,12 +621,28 @@
         sel.value = state.overlayId;
       }
 
+      function isLightOrNoPermit(form) {
+        return !!form && (form.complexity_tier === "light" || form.permit_relevance === "none");
+      }
+
       function renderQuestions() {
         const form = currentForm();
         if (!form) return;
         const t = UI[state.lang];
         const vis = visibleQuestions(form);
         const matchCount = state.overlays.filter((o) => (o.pack_ids || []).includes(form.pack_id)).length;
+        const badgesHost = el("pack-badges");
+        badgesHost.textContent = "";
+        const tier = form.complexity_tier || "standard";
+        const perm = form.permit_relevance || "conditional";
+        const b1 = document.createElement("span");
+        b1.className = `badge tier-${tier}`;
+        b1.textContent = `${t.tierLabels[tier] || tier} (${tier})`;
+        const b2 = document.createElement("span");
+        b2.className = "badge";
+        b2.textContent = `${t.permLabels[perm] || perm} (${perm})`;
+        badgesHost.appendChild(b1);
+        badgesHost.appendChild(b2);
         el("pack-meta").textContent = t.metaFmt(form, vis.length, matchCount);
 
         const host = el("questions-host");
@@ -694,15 +727,51 @@
         const host = el("overlay-host");
         host.textContent = "";
         const t = UI[state.lang];
+        const form = currentForm();
         const ov = currentOverlay();
 
         const box = document.createElement("div");
         box.className = "overlay-box";
 
+        if (isLightOrNoPermit(form) && !ov && !state.showLightPermits) {
+          const h3 = document.createElement("h3");
+          h3.textContent = t.lightPermitTitle;
+          box.appendChild(h3);
+          const p = document.createElement("p");
+          p.style.margin = "0.4rem 0 0.75rem";
+          p.textContent = t.lightPermitBody;
+          box.appendChild(p);
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "btn no-print";
+          toggle.textContent = t.showPermitBtn;
+          toggle.addEventListener("click", () => {
+            state.showLightPermits = true;
+            renderOverlay();
+            renderPreview();
+          });
+          box.appendChild(toggle);
+          host.appendChild(box);
+          return;
+        }
+
         if (!ov) {
           const h3 = document.createElement("h3");
           h3.textContent = t.nationwideTitle;
           box.appendChild(h3);
+          if (isLightOrNoPermit(form)) {
+            const hideBtn = document.createElement("button");
+            hideBtn.type = "button";
+            hideBtn.className = "btn no-print";
+            hideBtn.style.marginBottom = "0.6rem";
+            hideBtn.textContent = t.hidePermitBtn;
+            hideBtn.addEventListener("click", () => {
+              state.showLightPermits = false;
+              renderOverlay();
+              renderPreview();
+            });
+            box.appendChild(hideBtn);
+          }
           const ul = document.createElement("ul");
           for (const b of t.nationwideBullets) {
             const li = document.createElement("li");
@@ -812,11 +881,13 @@
         const ov = currentOverlay();
         return {
           schema_version: "1.0",
-          ohqs_snapshot: "1.11.2",
+          ohqs_snapshot: "1.12.0",
           lang: state.lang,
           pack_id: form.pack_id,
           pack_version: form.pack_version,
           job_mode: form.job_mode,
+          complexity_tier: form.complexity_tier || "standard",
+          permit_relevance: form.permit_relevance || "conditional",
           answers,
           city_overlay: ov
             ? {
@@ -840,8 +911,8 @@
         const lines = [
           `# ${state.lang === "es" ? "Alcance Escrito del Proyecto" : "Written Home Project Scope"} (${form.pack_id})`,
           "",
-          `- ${t.mdStandard}: Open Home Quote Standard (OHQS v1.11.2)`,
-          `- ${t.mdPack}: \`${form.pack_id}\` v${form.pack_version} (\`${form.job_mode}\`)`,
+          `- ${t.mdStandard}: Open Home Quote Standard (OHQS v1.12.0)`,
+          `- ${t.mdPack}: \`${form.pack_id}\` v${form.pack_version} (\`${form.job_mode}\` · \`${form.complexity_tier || "standard"}\` · permit: \`${form.permit_relevance || "conditional"}\`)`,
           `- ${t.mdLang}: \`${state.lang}\``,
           "",
           `## ${state.lang === "es" ? "Respuestas de Alcance" : "Scope Answers"}`,
@@ -851,18 +922,20 @@
           const val = localizedAnswer(q, state.answers[q.id]) || t.unanswered;
           lines.push(`- **${textOf(q.ask)}** ${val}`);
         }
-        lines.push("", `## ${t.step3H}`, "");
-        if (ov) {
-          lines.push(`- **${ov.city}, ${ov.state}:** ${ov.local_building_department}`);
-          lines.push(`- **${state.lang === "es" ? "Resumen" : "Summary"}:** ${textOf(ov.permit_required_summary)}`);
-          for (const u of ov.source_urls || []) lines.push(`- ${t.mdSource}: ${u}`);
-          for (const [k, digest] of Object.entries(ov.capture_sha256s || {})) {
-            lines.push(`- ${t.mdHash} (\`${k}\`): \`${digest}\``);
+        if (ov || !isLightOrNoPermit(form) || state.showLightPermits) {
+          lines.push("", `## ${t.step3H}`, "");
+          if (ov) {
+            lines.push(`- **${ov.city}, ${ov.state}:** ${ov.local_building_department}`);
+            lines.push(`- **${state.lang === "es" ? "Resumen" : "Summary"}:** ${textOf(ov.permit_required_summary)}`);
+            for (const u of ov.source_urls || []) lines.push(`- ${t.mdSource}: ${u}`);
+            for (const [k, digest] of Object.entries(ov.capture_sha256s || {})) {
+              lines.push(`- ${t.mdHash} (\`${k}\`): \`${digest}\``);
+            }
+            lines.push("", `> ${ov.public_disclaimer}`);
+          } else {
+            for (const b of t.nationwideBullets) lines.push(`- ${b}`);
+            lines.push("", `> ${t.nationwideDisclaimer}`);
           }
-          lines.push("", `> ${ov.public_disclaimer}`);
-        } else {
-          for (const b of t.nationwideBullets) lines.push(`- ${b}`);
-          lines.push("", `> ${t.nationwideDisclaimer}`);
         }
         return lines.join("\n") + "\n";
       }
@@ -911,6 +984,7 @@
       el("pack-select").addEventListener("change", (e) => {
         state.packId = e.target.value;
         state.answers = {};
+        state.showLightPermits = false;
         renderAll();
       });
       el("overlay-select").addEventListener("change", (e) => {
